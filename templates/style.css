@@ -1,3 +1,44 @@
 body{
-    background-color: blue;
+    color: rgb(255 255 255/ 1);
+    background-image: url(sg.jpeg);
+    background-size: cover;
+    
+
+
+
+}
+p{
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode';
+    font-size: 1.4em;
+    font-weight: bold;
+    border-bottom: 3px solid black ;
+}
+h1{
+   
+    color:black;
+    font: 32px;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+}
+h3{
+    color:black;
+}
+div{
+    border: 2px solid;
+    border-color: black;
+    width: 350px;
+    height: 250px;
+    margin:auto;
+    margin-top: 80px;
+    background: scroll;
+    background-position: 20%;
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    animation-name:slide-right;
+    animation-duration: 3s;
+
+
+}
+
+@keyframes slide-right{
+    from{transform: translateX(300%);}
 }
