@@ -1,32 +1,83 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght,MONO@0,300..800,1;1,300..800,1&family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+
 body{
     color: rgb(255 255 255/ 1);
-    background-image: url(sg.jpeg);
-    background-size: cover;
-    
 
 
 
 }
 p{
-    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode';
+    font-family:"Google Sans", sans-serif;
     font-size: 1.4em;
     font-weight: bold;
     border-bottom: 3px solid black ;
 }
+
 h1{
    
     color:black;
     font: 32px;
-    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-family: "Google Sans", sans-serif;
+    padding-bottom: 0px;
+}
+h2{
+    margin: 0px;
+    font-family: "Google Sans", sans-serif;
+    padding-bottom: 20px;
+    padding-top: 0;
 }
 h3{
     color:black;
+    font-family: "Google Sans", sans-serif;
 }
+label{
+    padding-top: 25px;
+    padding-left: 30px;
+    text-align: justify;
+    padding-bottom:2px;
+
+}
+.fa-regular.fa-envelope{
+    font-size: 25px;
+}
+.fa-solid.fa-key{
+    font-size: 25px;
+}
+input{
+   
+    margin-left: 100px;
+    margin-top: 20px;
+
+}
+.box{
+    border-radius:15px;
+}
+button {
+    display: block;
+    margin: 25px auto;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    padding: 14px 45px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 18px;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+button:hover {
+    background-color: #0056b3;
+}
+
 div{
     border: 2px solid;
     border-color: black;
-    width: 350px;
-    height: 250px;
+    padding-left: 40px;
+    width: 370px;
+    height: 400px;
     margin:auto;
     margin-top: 80px;
     background: scroll;
@@ -35,6 +86,8 @@ div{
     -webkit-backdrop-filter: blur(15px);
     animation-name:slide-right;
     animation-duration: 3s;
+    font-family: "Google Sans", sans-serif;
+    border-radius: 20px;
 
 
 }
