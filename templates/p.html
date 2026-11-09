@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Password Manager</title>
+    <style>
+        * {
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(to right, #141e30, #243b55);
+        }
+
+        h1 {
+            color: white;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        .box {
+            background-color: white;
+            width: 300px;
+            height: 200px;
+            margin: 100px auto;
+            padding: 30px;
+            border: 3px solid black;
+            border-radius: 15px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid gray;
+            border-radius: 8px;
+            font-size: 15px;
+            box-sizing: border-box;
+        }
+
+        #bar {
+            height: 15px;
+            width: 0%;
+            margin-top: 20px;
+            border-radius: 10px;
+            transition: 0.3s;
+        }
+
+        #message {
+            margin-top: 15px;
+            font-size: 16px;
+            color: #333;
+        }
+    </style>
+</head>
+
+
+<body>
+    <div>
+        <h1 align="center">Password Strength</h1>
+        <div class="box"
+            style="border: 5px solid black; width: 500px; height: 300px; margin-left: 450px; margin-top: 200px;">
+            <input type="password" id="password" placeholder="Enter your password">
+            <div id="bar"></div>
+            <p id="message">Enter your password</p>
+            <script>
+                const password = document.getElementById("password")
+                const bar = document.getElementById("bar")
+                const message = document.getElementById("message")
+
+                password.addEventListener("input", function () {
+
+                    let value = password.value;
+                    let strength = 0;
+
+                    if (value.length >= 8) strength++;
+                    if (/[A-Z]/.test(value)) strength++;
+                    if (/[0-9]/.test(value)) strength++;
+                    if (/[^A-Za-z0-9]/.test(value)) strength++;
+
+                    let colors = ["gray", "red", "orange", "gold", "green"];
+                    let labels = ["Very Weak", "Weak", "Fair", "Strong", "Very Strong"];
+
+                    bar.style.width = (strength * 25) + "%";
+                    bar.style.height = "20px";
+                    bar.style.backgroundColor = colors[strength];
+
+                    message.innerText = labels[strength];
+
+                })
+            </script>
+        </div>
+    </div>
+</body>
+
+</html>
