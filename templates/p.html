@@ -60,10 +60,12 @@
     <div>
         <h1 align="center">Password Strength</h1>
         <div class="box"
-            style="border: 5px solid black; width: 500px; height: 300px; margin-left: 450px; margin-top: 200px;">
-            <input type="password" id="password" placeholder="Enter your password">
-            <div id="bar"></div>
+            style="border: 5px solid black; width: 500px; height: 250px; margin-left: 450px; margin-top: 100px;">
+            <input type="text" id="password" placeholder="Enter your password">
             <p id="message">Enter your password</p>
+            
+            <div id="bar"></div>
+            
             <script>
                 const password = document.getElementById("password")
                 const bar = document.getElementById("bar")
@@ -88,8 +90,18 @@
 
                     message.innerText = labels[strength];
 
-                })
+                });
+
+        
             </script>
+            <p style="font-size: 15px;">For a stronger password, include a combination of 
+                <ul>
+                    <li>uppercase letters i-e [A-Z]</li>
+                    <li>numbers i-e [0-9]</li>
+                    <li>special characters i-e [!@#$%^&*~_] </li>
+
+                </ul>
+            <p>
         </div>
     </div>
 </body>

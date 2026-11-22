@@ -4,39 +4,59 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
-    <link rel="stylesheet" href="style.css">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
+    <title>Phylax | Login</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
 </head>
 
 <body>
-    <h1 align="center">Phylax</h1>
-    <h2 align="center" style="color: black;" id="h22"><sub>by Brocode</sub></h2>
-    <h1 align="center">Login Account</h1>
-    <div class="box" id="box2" align="left">
+    <main>
+        <h1 class="text-center">Phylax</h1>
+        <h2 class="text-center" id="h22">
+            <sub>Personal Security Companion</sub>
+        </h2>
 
-        <form action="" class="box">
-            <label for="user" style="color: rgb(22, 18, 18)">Email</label><br>
-            <i class="fa-regular fa-envelope"></i>
-            <input type="text" id="user"  placeholder="Enter Email"/>
+        <div class="box" id="box2">
+            <h2>Login Account</h2>
 
-            <br />
-            <label for="pass" style="color: rgb(22, 18, 18);" placeholder="Enter min 6 digit password">Password</label><br>
-            <i class="fa-solid fa-key"></i>
-            <input type="text,numbers" id="pass" placeholder="Min 8 characters" /><br/>
-        
-    
-            <a href="sampledashs.html" class="ab" align="center"> <br><button align="center" type="submit" >LOGIN</button></a>
+            <form action="" method="POST">
+                <label for="user">Email</label>
 
-               
+                <div class="input-group">
+                    <span class="input-group-text">
+                        <i class="fa-regular fa-envelope"></i>
+                    </span>
+                    <input type="email" id="user" name="email" placeholder="Enter your email" required />
+                </div>
 
-            
-            <p style="font-size: smaller;"><b>Dont have an Account? <a href="index.html">signup</a></b></p>
-        </form>
-        </style>
-    </div>
+                <label for="pass">Password</label>
+
+                <div class="input-group">
+                    <span class="input-group-text">
+                        <i class="fa-solid fa-key"></i>
+                    </span>
+                    <input type="password" id="pass" name="password" placeholder="Enter your password" required />
+                </div>
+
+                <button type="submit">LOGIN</button>
+
+                <p>
+                    Need an account?
+                    <a href="{{url_for('signup')}}">Sign up</a>
+                </p>
+            </form>
+            <p align="center">or</p>
+            <button type="button" class="google-btn">
+                <i class="fa-brands fa-google"></i>
+                Continue with Google
+            </button>
+        </div>
+    </main>
 </body>
 
 </html>

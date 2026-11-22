@@ -5,9 +5,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard</title>
-    <link rel="stylesheet" href="dash.css">
+    <link rel="stylesheet"
+      href="{{ url_for('static', filename='css/dash.css') }}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
 
 </head>
 
@@ -16,9 +18,9 @@
         <div class="container-fluid">
             <div class="logo">
                 <i class="fa-solid fa-shield-halved"></i>
-                <a class="navbar-brand" href="#">Phylax</a>
+                <a class="navbar-brand">Phylax</a>
             </div>
-            
+
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
                 data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
                 aria-label="Toggle navigation">
@@ -30,42 +32,42 @@
                         <a class="nav-link active" aria-current="page" href="#" style="font-size: 20px;">Home</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="hiw.html" style="font-size: 20px;">How it works</a>
+                        <a class="nav-link" href="{{url_for('guide')}}" style="font-size: 20px;">How it works</a>
                     </li>
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
-                            aria-expanded="false">
-                            <i class="fa-solid fa-language"></i>
-                        </a>
-                        <ul class="dropdown-menu">
-                            <li><a class="dropdown-item" href="#">English</a></li>
-                            <li><a class="dropdown-item" href="#">Hindi</a></li>
-                            <li><a class="dropdown-item" href="#">Urdu</a></li>
-                        </ul>
-                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{url_for('signup')}}" style="font-size: 20px;">Sign in</a>
+                    </li 
                 </ul>
-                <form class="d-flex" role="search">
-                    <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search" style="color: black;" />
-                    <button class="btn btn-outline-success" type="submit" style="color: black;" style="font-size: 20px;">Search</button>
-                </form>
+
             </div>
         </div>
     </nav>
-    <div>
+    <h2 align="center" style="color:rgba(1, 1, 42, 0.844);">Phylax helps users detect Phishing URL and Messages</h2>
+    <div class="boxes-container">
+
         <div id="box1" class="b">
-            <a href="#">URL CHECKER</a>
-            <i class="fa-solid fa-link" align="center"></i>
+            <i class="bi bi-globe2"></i>
+            <a href="#">URL Checker</a>
         </div>
+
         <div id="box2" class="b">
-            <a href="#">EMAIL CHECKER</a>
-            <i class="fa-solid fa-envelope"></i>
+            <i class="bi bi-envelope-check"></i>
+            <a href="#">Email Checker</a>
         </div>
+
         <div id="box3" class="b">
-            <a href="p.html">PASSWORD MANAGER</a>
-            <i class="fa-solid fa-lock"></i>
+            <i class="bi bi-shield-lock"></i>
+            <a href="{{url_for('password')}}">Password Analyzer</a>
         </div>
+
+    </div>
+    <section class="page-heading">
+        <h1 align="center">Security Checklist</h1>
+        <p align="center">Manage your digital security tasks.</p>
+    </section>
+    <div class="task-card">
+        
+    </div>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 </body>
-<script src="sciptt.js"></script>
-
 </html>

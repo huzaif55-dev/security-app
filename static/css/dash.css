@@ -10,9 +10,7 @@
     padding-bottom: 40px;
 }
 
-a {
-    font-size: 75px;
-}
+
 
 .dropdown-item {
     font-size: 20px;
@@ -56,51 +54,44 @@ a {
 .fa-solid.fa-lock {
     padding-top: 15px;
     font-size: 35px;
-    padding-right: 10px;
+    padding-right: 0px;
+}
+.boxes-container {
+    display: flex;
+    gap: 0px;
+    margin: 60px 40px 0;
+    align-items: center;
+    flex-wrap: nowrap;
 }
 
 .b {
     height: 120px;
-    background-color: aqua;
-    float: left;
-    margin-top: 100px;
-    
-    border-radius: 20px;
+    border-radius: 10px;
     transition: 0.3s;
+
+    flex: 1;
+    min-width: 0;
+
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+}
+
+.b i {
+    font-size: 32px;
+    color: #647b98;
+}
+
+.b a {
+    font-size: 19px;
+    font-weight: 600;
+    color: #526b8a;
+    text-decoration: none;
 }
 
 .b:hover {
     transform: translateY(-5px);
-    box-shadow: 0px 5px 12px rgba(0, 0, 0, 0.2);
-}
-
-.b a {
-    font-size: 30px;
-    font-style: oblique;
-    padding-bottom: 50px;
-    padding-left: 10px;
-    padding-right: 10px;
-    color: black;
-    text-decoration: none;
-}
-
-#box1 {
-    background-image: url('/email_checker_background.png');
-    background-size: cover;
-    width: 280px;
-    margin-left: 40px;
-}
-
-#box2 {
-    background-image: url('/password_manager_background.png');
-    background-size: cover;
-    width: 310px;
-    margin-left: 190px;
-}
-
-#box3 {
-    background-image: url('/url_checker_background.png');
-    background-size: cover;
-    width: 400px;
-    margin-left: 150px;
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.12);
 }
