@@ -8,10 +8,14 @@
     <style>
         * {
             font-family: Arial, sans-serif;
+            box-sizing: border-box;
         }
 
         body {
             background: linear-gradient(to right, #141e30, #243b55);
+            margin: 0;
+            min-height: 100vh;
+            padding: 20px;
         }
 
         h1 {
@@ -22,11 +26,12 @@
 
         .box {
             background-color: white;
-            width: 300px;
-            height: 200px;
-            margin: 100px auto;
+            width: 100%;
+            max-width: 500px;
+            min-height: 250px;
+            margin: 60px auto;
             padding: 30px;
-            border: 3px solid black;
+            border: 5px solid black;
             border-radius: 15px;
         }
 
@@ -36,7 +41,6 @@
             border: 2px solid gray;
             border-radius: 8px;
             font-size: 15px;
-            box-sizing: border-box;
         }
 
         #bar {
@@ -52,6 +56,18 @@
             font-size: 16px;
             color: #333;
         }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 26px;
+                margin-top: 30px;
+            }
+
+            .box {
+                margin: 40px auto;
+                padding: 20px;
+            }
+        }
     </style>
 </head>
 
@@ -62,9 +78,9 @@
         <div class="box">
             <input type="text" id="password" placeholder="Enter your password">
             <p id="message">Enter your password</p>
-            
+
             <div id="bar"></div>
-            
+
             <script>
                 const password = document.getElementById("password")
                 const bar = document.getElementById("bar")
@@ -91,16 +107,16 @@
 
                 });
 
-        
-            </script>
-            <p style="font-size: 15px;">For a stronger password, include a combination of 
-                <ul>
-                    <li>uppercase letters i-e [A-Z]</li>
-                    <li>numbers i-e [0-9]</li>
-                    <li>special characters i-e [!@#$%^&*~_] </li>
 
-                </ul>
-            <p>
+            </script>
+            <p style="font-size: 15px;">For a stronger password, include a combination of</p>
+            <ul>
+                <li>uppercase letters i-e [A-Z]</li>
+                <li>numbers i-e [0-9]</li>
+                <li>special characters i-e [!@#$%^&*~_] </li>
+
+            </ul>
+            
         </div>
     </div>
 </body>
