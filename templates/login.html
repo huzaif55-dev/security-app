@@ -15,6 +15,11 @@
 </head>
 
 <body>
+    {% if error %}
+    <div class="alert alert-danger">
+        {{ error }}
+    </div>
+    {% endif %}
     <main>
         <h1 class="text-center">Phylax</h1>
         <h2 class="text-center" id="h22">
@@ -24,7 +29,7 @@
         <div class="box" id="box2">
             <h2>Login Account</h2>
 
-            <form action="" method="POST">
+            <form action="{{url_for('login')}}" method="POST">
                 <label for="user">Email</label>
 
                 <div class="input-group">
@@ -46,15 +51,16 @@
                 <button type="submit">LOGIN</button>
 
                 <p>
-                    Need an account?
+                    Need an account? or continue as guest
                     <a href="{{url_for('signup')}}">Sign up</a>
+                    <a href="{{url_for('dash')}}">Guest</a>
                 </p>
             </form>
             <p align="center">or</p>
-            <button type="button" class="google-btn">
+            <a href="{{ url_for('google_login') }}" class="google-btn">
                 <i class="fa-brands fa-google"></i>
                 Continue with Google
-            </button>
+            </a>
         </div>
     </main>
 </body>
