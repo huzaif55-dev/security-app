@@ -24,6 +24,10 @@ def login():
 def guide():
     return render_template("hiw.html")
 
+@app.route("/urlcheck")
+def url():
+    return render_template("url.html")
+
 
 if __name__ in "__main__":
     app.run(debug=True)

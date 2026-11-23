@@ -5,8 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard</title>
-    <link rel="stylesheet"
-      href="{{ url_for('static', filename='css/dash.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dash.css') }}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
@@ -36,8 +35,7 @@
                     </li>
                     <li class="nav-item">
                         <a class="nav-link" href="{{url_for('signup')}}" style="font-size: 20px;">Sign in</a>
-                    </li 
-                </ul>
+                    </li </ul>
 
             </div>
         </div>
@@ -47,7 +45,7 @@
 
         <div id="box1" class="b">
             <i class="bi bi-globe2"></i>
-            <a href="#">URL Checker</a>
+            <a href="{{ url_for('url') }}">URL Checker</a>
         </div>
 
         <div id="box2" class="b">
@@ -61,13 +59,169 @@
         </div>
 
     </div>
-    <section class="page-heading">
-        <h1 align="center">Security Checklist</h1>
-        <p align="center">Manage your digital security tasks.</p>
-    </section>
-    <div class="task-card">
-        
-    </div>
+
+    <main class="checklist-container">
+
+        <section class="page-heading">
+            <h1>Security Checklist</h1>
+            <p>Manage your digital security tasks.</p>
+        </section>
+
+        <!-- Device Selection -->
+        <nav class="switch">
+            <button class="active" data-target="mobile-panel">Mobile</button>
+            <button data-target="pc-panel">PC</button>
+        </nav>
+
+
+        <!-- MOBILE TASKS -->
+        <section class="device-panel" id="mobile-panel">
+
+            <table class="task-table">
+
+                <thead>
+                    <tr>
+                        <th>Task</th>
+                        <th>Frequency</th>
+                        <th>Due Date</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td>
+                            <input type="checkbox" class="task-checkbox" data-frequency="weekly">
+
+                            <label>Update installed applications</label>
+                        </td>
+
+                        <td>Weekly</td>
+
+                        <td class="due-date">29 Nov 2026</td>
+                    </tr>
+
+
+                    <tr>
+                        <td>
+                            <input type="checkbox" class="task-checkbox" data-frequency="weekly">
+
+                            <label>Back up important files and photos</label>
+                        </td>
+
+                        <td>Weekly</td>
+
+                        <td class="due-date">29 Nov 2026</td>
+                    </tr>
+
+
+                    <tr>
+                        <td>
+                            <input type="checkbox" class="task-checkbox" data-frequency="monthly">
+
+                            <label>Review application permissions</label>
+                        </td>
+
+                        <td>Monthly</td>
+
+                        <td class="due-date">22 Dec 2026</td>
+                    </tr>
+
+
+                    <tr>
+                        <td>
+                            <input type="checkbox" class="task-checkbox" data-frequency="half-yearly">
+
+                            <label>Review security settings</label>
+                        </td>
+
+                        <td>Half-yearly</td>
+
+                        <td class="due-date">22 May 2027</td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </section>
+
+        <!-- PC TASKS -->
+        <section class="device-panel" id="pc-panel" hidden>
+
+            <table class="task-table">
+
+                <thead>
+                    <tr>
+                        <th>Task</th>
+                        <th>Frequency</th>
+                        <th>Due Date</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td>
+                            <input type="checkbox" class="task-checkbox" data-frequency="weekly">
+
+                            <label>Update installed applications</label>
+                        </td>
+
+                        <td>Weekly</td>
+
+                        <td class="due-date">29 Nov 2026</td>
+                    </tr>
+
+
+                    <tr>
+                        <td>
+                            <input type="checkbox" class="task-checkbox" data-frequency="monthly">
+
+                            <label>Run a full antivirus scan</label>
+                        </td>
+
+                        <td>Monthly</td>
+
+                        <td class="due-date">22 Dec 2026</td>
+                    </tr>
+
+
+                    <tr>
+                        <td>
+                            <input type="checkbox" class="task-checkbox" data-frequency="monthly">
+
+                            <label>Review browser extensions</label>
+                        </td>
+
+                        <td>Monthly</td>
+
+                        <td class="due-date">22 Dec 2026</td>
+                    </tr>
+
+
+                    <tr>
+                        <td>
+                            <input type="checkbox" class="task-checkbox" data-frequency="half-yearly">
+
+                            <label>Review firewall configuration</label>
+                        </td>
+
+                        <td>Half-yearly</td>
+
+                        <td class="due-date">22 May 2027</td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </section>
+
+    </main>
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ url_for('static', filename='js/checklist.js') }}" defer></script>
 </body>
+
 </html>
