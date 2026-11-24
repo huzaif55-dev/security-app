@@ -103,6 +103,226 @@
                 padding: 18px;
             }
         }
+
+        /* RESULTS CONTAINER */
+
+        .result-container {
+            max-width: 850px;
+            margin: 50px auto;
+            padding: 30px;
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+        }
+
+
+        /* RISK HEADER */
+
+        .risk-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 25px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .section-label {
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            color: #64748b;
+        }
+
+        .risk-header h3 {
+            font-size: 25px;
+            margin: 8px 0;
+        }
+
+        .verdict-badge {
+            display: inline-block;
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+
+        /* SCORE */
+
+        .risk-score {
+            text-align: center;
+            padding: 15px 25px;
+            border-radius: 12px;
+        }
+
+        .score-number {
+            font-size: 42px;
+            font-weight: 700;
+        }
+
+        .score-total {
+            font-size: 17px;
+        }
+
+        .risk-score p {
+            margin: 5px 0 0;
+            font-weight: 600;
+        }
+
+
+        /* RISK COLOURS */
+
+        .risk-low .risk-score {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .risk-medium .risk-score {
+            background: #fef3c7;
+            color: #b45309;
+        }
+
+        .risk-high .risk-score {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+
+        .risk-low .verdict-badge {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .risk-medium .verdict-badge {
+            background: #fef3c7;
+            color: #b45309;
+        }
+
+        .risk-high .verdict-badge {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+
+
+        /* FINDINGS */
+
+        .findings-section,
+        .recommendations-section {
+            margin-top: 30px;
+        }
+
+        .findings-section h4,
+        .recommendations-section h4 {
+            font-size: 20px;
+            margin-bottom: 18px;
+        }
+
+        .finding-card {
+            padding: 18px;
+            margin-bottom: 12px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+        }
+
+        .finding-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .severity {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .severity.warning {
+            background: #fef3c7;
+            color: #b45309;
+        }
+
+        .severity.high {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+
+        .severity.low {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .finding-card p {
+            font-size: 14px;
+            color: #475569;
+            margin: 10px 0 0;
+            overflow-wrap: anywhere;
+        }
+
+        .finding-card .indicator {
+            font-weight: 600;
+            color: #334155;
+        }
+
+
+        /* RECOMMENDATIONS */
+
+        .recommendation-card {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 15px;
+            margin-bottom: 10px;
+            background: #f8fafc;
+            border-radius: 9px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .recommendation-card i {
+            color: #2563eb;
+            font-size: 18px;
+            margin-top: 2px;
+        }
+
+
+        /* MOBILE */
+
+        @media (max-width: 600px) {
+
+            .result-container {
+                padding: 18px;
+                margin: 30px auto;
+            }
+
+            .risk-header {
+                gap: 15px;
+                align-items: flex-start;
+            }
+
+            .risk-header h3 {
+                font-size: 21px;
+            }
+
+            .risk-score {
+                padding: 12px;
+            }
+
+            .score-number {
+                font-size: 30px;
+            }
+
+            .finding-card {
+                padding: 14px;
+            }
+
+            .finding-top {
+                align-items: flex-start;
+            }
+        }
     </style>
 
     <main class="container">
@@ -127,28 +347,94 @@
         </form>
 
         {% if result %}
-        <section class="scan-result">
 
-            <h3>Scan Results</h3>
+        {% set score = result.risk_score %}
 
-            <p>Verdict: {{ result.verdict }}</p>
+        {% if score <= 20 %} {% set risk_class="risk-low" %} {% set risk_label="Low Risk" %} {% elif score <=50 %} {%
+            set risk_class="risk-medium" %} {% set risk_label="Moderate Risk" %} {% else %} {% set
+            risk_class="risk-high" %} {% set risk_label="High Risk" %} {% endif %} <div
+            class="result-container {{ risk_class }}">
 
-            <p>Risk Score: {{ result.risk_score }}/100</p>
+            <!-- Risk Overview -->
 
-            <h4>Findings</h4>
+            <div class="risk-header">
 
-            {% for flag in result.flags %}
-            <p>{{ flag }}</p>
-            {% endfor %}
+                <div>
+                    <span class="section-label">SECURITY ANALYSIS</span>
+                    <h3>Scan Results</h3>
+                    <span class="verdict-badge">{{ result.verdict }}</span>
+                </div>
 
-            <h4>Recommendations</h4>
+                <div class="risk-score">
+                    <span class="score-number">{{ score }}</span>
+                    <span class="score-total">/100</span>
+                    <p>{{ risk_label }}</p>
+                </div>
 
-            {% for recommendation in result.recommendations %}
-            <p>{{ recommendation }}</p>
-            {% endfor %}
+            </div>
 
-        </section>
-        {% endif %}
+
+            <!-- Findings -->
+
+            <div class="findings-section">
+
+                <h4>Security Findings</h4>
+
+                {% if result.flags %}
+
+                {% for flag in result.flags %}
+
+                <div class="finding-card">
+
+                    <div class="finding-top">
+
+                        <strong>{{ flag.category }}</strong>
+
+                        <span class="severity {{ flag.severity }}">
+                            {{ flag.severity }}
+                        </span>
+
+                    </div>
+
+                    <p class="indicator">
+                        Indicator: {{ flag.indicator }}
+                    </p>
+
+                    <p>{{ flag.reason }}</p>
+
+                </div>
+
+                {% endfor %}
+
+                {% else %}
+
+                <p>No suspicious indicators were identified.</p>
+
+                {% endif %}
+
+            </div>
+
+
+            <!-- Recommendations -->
+
+            <div class="recommendations-section">
+
+                <h4>Recommended Actions</h4>
+
+                {% for recommendation in result.recommendations %}
+
+                <div class="recommendation-card">
+                    <i class="bi bi-shield-check"></i>
+                    <span>{{ recommendation }}</span>
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+            </div>
+
+            {% endif %}
 
     </main>
 
