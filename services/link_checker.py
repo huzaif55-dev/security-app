@@ -66,7 +66,7 @@ def analyze_url_pattern(url):
                 "severity": "warning",
                 "reason": "Unencrypted HTTP connection. Legitimate login, banking, and payment sites always require HTTPS.",
             })
-            risk_points += 15
+            risk_points += 25
 
         # Check for IP address as hostname
         if IP_REGEX.match(hostname):
