@@ -26,12 +26,12 @@ SUSPICIOUS_KEYWORDS = {
 
 SUSPICIOUS_TLDS = {
     ".top", ".xyz", ".tk", ".ml", ".ga", ".cf", ".gq", ".buzz", ".work",
-    ".click", ".loan", ".cam", ".surf", ".monster", ".support", ".rest", ".fit"
+    ".click", ".loan", ".cam", ".surf", ".monster", ".support", ".rest", ".fit", ".top", ".click", ".link", ".work", ".support", ".country", ".stream", ".download", ".loan", ".win", ".racing", ".party", ".gq", ".tk", ".ml", ".cf", ".buzz", ".cam", ".icu", ".monster", ".rest", ".sbs", ".live", ".online", ".site", ".website", ".pw", ".bar"
 }
 
 URL_SHORTENERS = {
     "bit.ly", "tinyurl.com", "t.co", "goo.gl", "ow.ly", "is.gd", "buff.ly",
-    "cutt.ly", "rebrand.ly", "bl.ink"
+    "cutt.ly", "rebrand.ly", "bl.ink","rb.gy", "tiny.cc", "lnkd.in", "soo.gd", "v.gd", "bl.ink", "trib.al", "shorte.st", "clck.ru", "s.id"
 }
 
 IP_REGEX = re.compile(r"^(\d{1,3}\.){3}\d{1,3}$")
