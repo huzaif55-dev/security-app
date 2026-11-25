@@ -12,14 +12,15 @@
         }
 
         body {
-            background: linear-gradient(to right, #141e30, #243b55);
+            color: hsl(210, 40%, 98%);
+
             margin: 0;
             min-height: 100vh;
             padding: 20px;
         }
 
         h1 {
-            color: white;
+            color: BLACK;
             text-align: center;
             margin-top: 50px;
         }
@@ -57,6 +58,11 @@
             color: #333;
         }
 
+        #crackTime {
+            color: black;
+
+        }
+
         @media (max-width: 480px) {
             h1 {
                 font-size: 26px;
@@ -73,11 +79,13 @@
 
 
 <body>
+    <a class="nav-link active" aria-current="page" href="{{url_for('dash')}}" style="font-size: 20px;">Home</a>
     <div>
         <h1 align="center">Password Strength</h1>
         <div class="box">
-            <input type="text" id="password" placeholder="Enter your password">
-            <p id="message">Enter your password</p>
+            <input type="password" id="password" placeholder="Enter your password">
+            <p id="crackTime">Estimate Time to Crack</p>
+            <p style="color: black;">Strength</p><p id="message"></p>
 
             <div id="bar"></div>
 
@@ -104,19 +112,61 @@
                     bar.style.backgroundColor = colors[strength];
 
                     message.innerText = labels[strength];
+                    let pool = 0;
+
+                    if (/[a-z]/.test(value)) pool += 26;
+                    if (/[A-Z]/.test(value)) pool += 26;
+                    if (/[0-9]/.test(value)) pool += 10;
+                    if (/[^A-Za-z0-9]/.test(value)) pool += 32;
+
+                    let combinations = Math.pow(pool, value.length);
+
+                    let seconds = (combinations / 2) / 1000000000;
+
+                    let time;
+
+                    if (value.length === 0) {
+                        time = "0";
+                    }
+                    else if (seconds < 60) {
+                        time = "Less than a minute";
+                    }
+                    else if (seconds < 3600) {
+                        time = Math.round(seconds / 60) + " minutes";
+                    }
+                    else if (seconds < 86400) {
+                        time = Math.round(seconds / 3600) + " hours";
+                    }
+                    else if (seconds < 31536000) {
+                        time = Math.round(seconds / 86400) + " days";
+                    }
+
+                    else if (seconds < 315360000) {
+                        time = Math.round(seconds / 31536000) + " years";
+                    }
+                    else if (seconds < 3153600000) {
+                        time = Math.round(seconds / 315360000) + " decades";
+                    }
+                    else {
+                        time = Math.round(seconds / 3153600000) + " centuries";
+                    }
+
+                    document.getElementById("crackTime").innerText =
+                        "Estimated time to crack: " + time;
+
 
                 });
 
 
             </script>
-            <p style="font-size: 15px;">For a stronger password, include a combination of</p>
-            <ul>
+            <p style="font-size: 15px; color:black;">For a stronger password, include a combination of</p>
+            <ul style="color:black">
                 <li>uppercase letters i-e [A-Z]</li>
                 <li>numbers i-e [0-9]</li>
                 <li>special characters i-e [!@#$%^&*~_] </li>
 
             </ul>
-            
+
         </div>
     </div>
 </body>
